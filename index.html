@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kaveri Pathak | AI Product, Projects &amp; Data</title>
+  <meta name="claude:search" content="An animated personal portfolio website with an animated guide character who greets the reader, travels beside them while scrolling, points an arrow at hovered projects with speech bubbles, and bows at the end. Sections cover education, experience, sliding project cards, patents and extracurriculars." />
+  <meta name="description" content="Kaveri Pathak: AI product and project management, data analysis and builder of AI tools. Education, experience, projects, patents and life beyond the classroom." />
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#education">Skip to content</a>
+
+  <header class="nav">
+    <a href="#top" class="logo">kaveri<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#patents">Patents</a>
+      <a href="#beyond">Extracurriculars</a>
+    </nav>
+  </header>
+
+  <!-- ============ The guide character (fixed layer) ============ -->
+  <svg class="pointer-layer" aria-hidden="true">
+    <defs>
+      <marker id="arrowHead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#C4B5FD" />
+      </marker>
+    </defs>
+    <path id="pointerPath" d="M0 0" fill="none" stroke="#C4B5FD" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowHead)" opacity="0" />
+  </svg>
+  <div id="bubblePos" class="bubble-pos" aria-live="polite"><div class="bubble" id="bubble"><span id="bubbleText"></span></div></div>
+  <div id="guide" class="guide dock-hero" aria-hidden="true">
+    <div class="guide-turn" id="turn">
+      <img id="kavi" class="kavi" src="assets/kaveri-cutout.webp" alt="" draggable="false" width="214" height="929" />
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" data-side="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Portfolio · Dubai, UAE</p>
+        <h1 class="hero-title"><span class="split">Hi, I'm</span><br /><span class="split name">Kaveri Pathak</span></h1>
+        <p class="hero-sub">I build with AI, think like a product manager and tell stories with data.</p>
+        <div class="chips">
+          <span>AI Product Management</span><span>AI Project Management</span><span>Data Analysis</span><span>Procurement</span>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="#projects" data-say="Jump straight to the projects I've built. This is the fun part!">See my projects</a>
+          <button type="button" class="btn" id="cvBtn" aria-haspopup="dialog" data-say="Pick the CV that fits your role. I have four!">Download CV</button>
+        </div>
+      </div>
+      <p class="scroll-hint">Scroll down and I'll show you around <span>↓</span></p>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="section" id="education" data-side="left"
+      data-say="This is where it all started: Computer Science at BITS Pilani, Dubai Campus!">
+      <div class="wrap">
+        <h2 class="h2"><span class="num">01</span>Education</h2>
+        <article class="card edu reveal" data-say="Four years of B.E. Computer Science at BITS Pilani, Dubai Campus, from 2022 to 2026.">
+          <div class="edu-icon" aria-hidden="true">🎓</div>
+          <div>
+            <h3>BITS Pilani, Dubai Campus</h3>
+            <p class="meta">Bachelor of Engineering in Computer Science · 2022 – 2026 · Dubai, UAE</p>
+            <p>Grounding in algorithms, databases, machine learning and software engineering, which I now use to build AI tools and data pipelines.</p>
+            <div class="tags"><span>Python</span><span>SQL</span><span>Machine Learning</span><span>LangChain</span><span>Power BI</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience" data-side="right"
+      data-say="Here's where I've put that learning to work. Hover over a role to hear more.">
+      <div class="wrap">
+        <h2 class="h2"><span class="num">02</span>Experience</h2>
+        <div class="timeline">
+          <div class="tl-line"><div class="tl-fill"></div></div>
+          <article class="card tl-item reveal" data-say="At MSD I led an EEMEA-level project to harmonise local products with global ones, and built dashboards for the Gulf countries.">
+            <p class="meta">January 2026 – July 2026 · Dubai, UAE</p>
+            <h3>SFE &amp; CRM Intern · MSD</h3>
+            <ul>
+              <li>Led an EEMEA-level project to harmonise local products with the global portfolio: data cleaning, ETL and validation.</li>
+              <li>Created business-unit infographics and visual dashboards for the Gulf countries.</li>
+              <li>Supported master data management with account corrections and data quality checks, in line with SOPs and data privacy standards.</li>
+            </ul>
+          </article>
+          <article class="card tl-item reveal" data-say="At Veehive.ai I worked on Pbee.ai, which turns plain text into enterprise posters using AI agents.">
+            <p class="meta">June 2024 – August 2024 · Dubai, UAE</p>
+            <h3>AI/ML Intern · Veehive.ai</h3>
+            <ul>
+              <li>Worked on Pbee.ai, which generates enterprise posters from a text prompt.</li>
+              <li>Integrated agents for text, images and layout so posters assemble themselves.</li>
+              <li>Used LangChain to structure the poster components so the agents could communicate.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS (horizontal slide) ============ -->
+    <section class="section projects" id="projects" data-side="left"
+      data-say="My favourite part! Keep scrolling and the projects slide past. Hover on any one and I'll tell you about it.">
+      <div class="wrap">
+        <h2 class="h2"><span class="num">03</span>Projects</h2>
+      </div>
+      <div class="hscroll">
+        <div class="track" id="track">
+          <a class="card proj" href="https://github.com/KaveriPathak2205/tiny-tech-lab-shorts-automation/tree/main" target="_blank" rel="noopener"
+             data-say="TinyTechLab automation: send a topic on Telegram and it becomes a fact-checked, narrated YouTube Short, published on schedule.">
+            <p class="meta">Dec 2026 · AI automation</p>
+            <h3>TinyTechLab: AI YouTube Shorts Pipeline</h3>
+            <p>Topic on Telegram to a published Short: LLM script, human approval, AI narration, auto rendering and daily publishing.</p>
+            <div class="tags"><span>n8n</span><span>FastAPI</span><span>SQLite</span><span>130+ tests</span></div>
+          </a>
+          <a class="card proj" href="https://github.com/KaveriPathak2205/OTT-Subscription-Churn-Analysis-Revenue-Optimisation" target="_blank" rel="noopener"
+             data-say="OTT churn analysis: monthly plans churned at 55.6% against 8.3% for annual ones. I turned that into 6 retention ideas.">
+            <p class="meta">Dec 2026 · Data analysis</p>
+            <h3>OTT Churn Analysis &amp; Revenue Optimisation</h3>
+            <p>ETL into SQLite, churn-risk tiers and 10+ KPIs. Found monthly plans churn at 55.6% vs 8.3% for annual.</p>
+            <div class="tags"><span>Python</span><span>SQL</span><span>Seaborn</span></div>
+          </a>
+          <a class="card proj" href="https://github.com/KaveriPathak2205/Employee-Salary-Card-Product" target="_blank" rel="noopener"
+             data-say="PayCard is a product case study: 218 app reviews, personas, a PRD, RICE prioritisation and a clickable Figma prototype.">
+            <p class="meta">Nov 2026 · Product case study</p>
+            <h3>PayCard: Salary Card App</h3>
+            <p>218 app reviews into personas, a journey map and PRD. 15 features RICE-prioritised into an MVP, 9 wireframes and a Figma prototype.</p>
+            <div class="tags"><span>PRD</span><span>RICE</span><span>Figma</span></div>
+          </a>
+          <a class="card proj" href="https://github.com/KaveriPathak2205/ai-project-management-assistant" target="_blank" rel="noopener"
+             data-say="The AI Project Management Assistant turns Excel schedules and PDF reports into milestones, risk flags and KPIs.">
+            <p class="meta">Nov 2026 · AI for PM</p>
+            <h3>AI Project Management Assistant</h3>
+            <p>Turns schedules and reports into milestones, risks and KPIs, with a local RAG Q&amp;A that cites its sources.</p>
+            <div class="tags"><span>Streamlit</span><span>Ollama</span><span>RAG</span><span>99 tests</span></div>
+          </a>
+          <a class="card proj" href="https://github.com/KaveriPathak2205/Local-AI-Agent-RAG" target="_blank" rel="noopener"
+             data-say="A fully offline RAG agent. It answers only from real restaurant reviews, so it can't make things up.">
+            <p class="meta">May 2026 · Local AI</p>
+            <h3>Local AI Agent with RAG</h3>
+            <p>Fully offline retrieval agent over restaurant reviews. Answers are grounded in the top-5 matching reviews.</p>
+            <div class="tags"><span>LangChain</span><span>ChromaDB</span><span>Ollama</span></div>
+          </a>
+          <a class="card proj" href="https://github.com/KaveriPathak2205/multi-agent-data-analyst" target="_blank" rel="noopener"
+             data-say="Three AI agents work as a team here: one cleans the data, one analyses it and one writes the report.">
+            <p class="meta">Apr 2026 · Multi-agent</p>
+            <h3>Multi-Agent Data Analyst</h3>
+            <p>Data, Analysis and Strategy agents that ingest, chart and report automatically in Markdown, HTML and JSON.</p>
+            <div class="tags"><span>Python</span><span>Pandas</span><span>Agents</span></div>
+          </a>
+          <a class="card proj" href="https://github.com/KaveriPathak2205/AI-Recruitment-Screening-pipeline" target="_blank" rel="noopener"
+             data-say="A 7-stage hiring pipeline with a built-in bias audit and a human approval step. Ethical AI by design!">
+            <p class="meta">Apr 2026 · Responsible AI</p>
+            <h3>AI Recruitment Screening Pipeline</h3>
+            <p>7-stage multi-agent pipeline with a mandatory bias-audit gate and human-in-the-loop rubric approval.</p>
+            <div class="tags"><span>LLMs</span><span>OpenAI API</span><span>Audit trail</span></div>
+          </a>
+          <a class="card proj" href="https://github.com/KaveriPathak2205/polyglot" target="_blank" rel="noopener"
+             data-say="Polyglot is a voice assistant that listens and replies in English, Hindi and Spanish, all running locally.">
+            <p class="meta">Apr 2026 · Voice AI</p>
+            <h3>Polyglot: Multilingual Voice Agent</h3>
+            <p>Mic to speaker, fully local: voice detection, Whisper, Llama 3.2 and Piper. Speaks English, Hindi and Spanish.</p>
+            <div class="tags"><span>Whisper</span><span>Llama 3.2</span><span>Piper TTS</span></div>
+          </a>
+          <a class="card proj" href="https://ab-testing-readiness-calculator.vercel.app/" target="_blank" rel="noopener"
+             data-say="The A/B Testing Readiness Calculator tells product teams if their experiment is ready before they launch it.">
+            <p class="meta">Feb 2026 · Product tool</p>
+            <h3>A/B Testing Readiness Calculator</h3>
+            <p>Live web tool for sample size, minimum detectable effect, duration and statistical feasibility.</p>
+            <div class="tags"><span>Statistics</span><span>Web app</span><span>Live demo</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PATENTS ============ -->
+    <section class="section" id="patents" data-side="right"
+      data-say="Yes, patents! One granted and one in process. Hover to see what they do.">
+      <div class="wrap">
+        <h2 class="h2"><span class="num">04</span>Patents</h2>
+        <div class="grid2">
+          <article class="card patent reveal" data-say="This one tracks vehicles in real traffic videos, even when they're hidden behind each other, and estimates their speed.">
+            <span class="badge ok">Granted</span>
+            <h3>A Robust Multi-Object Tracking Framework for Vehicles Using Kalman-based YOLOv8 and Re-Identification</h3>
+            <p>A traffic-control solution combining YOLOv8, a Kalman filter and Re-ID for real-time vehicle detection, tracking and speed estimation, accurate even under occlusion.</p>
+          </article>
+          <article class="card patent reveal" data-say="Silent Sentry System is my answer to rising car theft. I'm the first inventor, and it's filed with the Government of India.">
+            <span class="badge wip">In process</span>
+            <h3>SSS: Silent Sentry System</h3>
+            <p>A system to strengthen vehicle security against rising car theft. Filed with the Government of India patent office, with me as first inventor.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXTRACURRICULARS ============ -->
+    <section class="section" id="beyond" data-side="left"
+      data-say="I love doing a lot of things outside academics and the traditional path. Have a look!">
+      <div class="wrap">
+        <h2 class="h2"><span class="num">05</span>Extracurriculars</h2>
+        <p class="lead">I like, and want to do, a lot of things outside my academics and the traditional path.</p>
+        <article class="ec-feature" data-say="Kho-Kho is my sport, and I'm a big, big fan! I was an athlete in school and won Throwball in college.">
+          <div class="ec-media">
+            <img class="photo" src="assets/throwball.jpg" alt="Kaveri holding the Throwball trophy and a medal" loading="lazy" width="855" height="900" />
+          </div>
+          <div class="ec-text">
+            <p class="kicker">Sports</p>
+            <h3>Throwball winner and Kho-Kho at heart</h3>
+            <p>Won a Throwball match in college. I'm a Kho-Kho player and was an athlete in school, and I'm a big, big fan of Kho-Kho.</p>
+          </div>
+        </article>
+
+        <article class="ec-feature flip-side" data-say="I've been drawing and painting since 2nd grade. How many prizes? Honestly, I've lost count! These two are from ARTEX 2024.">
+          <div class="ec-media certs-stack">
+            <img src="assets/cert-watercolour.jpg" alt="Certificate: second place, Water Colour Painting, ARTEX 2024, BITS Pilani Dubai Campus" loading="lazy" />
+            <img src="assets/cert-charcoal.jpg" alt="Certificate: second place, Charcoal Art, ARTEX 2024, BITS Pilani Dubai Campus" loading="lazy" />
+          </div>
+          <div class="ec-text">
+            <p class="kicker">Art</p>
+            <h3>Painting since 2nd grade</h3>
+            <p>I've been drawing and painting since 2nd grade and have won many prizes along the way. How many? Honestly, no count! Most recently, I placed 2nd in both Water Colour Painting and Charcoal Art at ARTEX 2024.</p>
+          </div>
+        </article>
+
+        <article class="ec-feature" data-say="Kavitaen: I write poems in English and Hindi. One of them won Best Poem at the Gandhi Jayanti Poetry Competition!">
+          <div class="ec-media certs-stack single">
+            <img src="assets/cert-poetry.jpg" alt="Certificate of Appreciation: Best Poem in English, Gandhi Jayanti Poetry Competition 2024" loading="lazy" />
+          </div>
+          <div class="ec-text">
+            <p class="kicker">Kavitaen</p>
+            <h3>Poems in English and Hindi</h3>
+            <p>I write poems to spend my leisure time productively. One of them won 1st prize when I showcased it in college: Best Poem in English at the Gandhi Jayanti Poetry Competition 2024.</p>
+          </div>
+        </article>
+
+        <div class="grid3 ec-more">
+          <a class="card ec reveal" href="https://kaveripathak2205.blogspot.com/" target="_blank" rel="noopener" data-say="I write a blog about what I learn. I started in 2025. Click to read!">
+            <h3>Blogs</h3>
+            <p>A habit of writing about what I learn, started in 2025. <span class="link">Read the blog →</span></p>
+          </a>
+          <article class="card ec reveal" data-say="TinyTechLab explains everyday tech in short videos. Please subscribe and follow, it keeps me going!">
+            <h3>TinyTechLab</h3>
+            <p>New in December 2026: a YouTube channel and Instagram page explaining day-to-day tech in short videos. Subscribing and following would really motivate me!</p>
+            <p class="links">
+              <a href="https://www.youtube.com/channel/UC2YroP6-oHaCXwhujhmxQoQ" target="_blank" rel="noopener" data-say="Subscribe on YouTube, it means a lot!">YouTube →</a>
+              <a href="https://www.instagram.com/tinytechlab_/" target="_blank" rel="noopener" data-say="Follow TinyTechLab on Instagram for quick tech explainers!">Instagram →</a>
+            </p>
+          </article>
+          <article class="card ec reveal" data-say="I'm always brainstorming business ideas. I even started a small brand, Kaashi. Got an idea? Let's hustle together!">
+            <h3>Entrepreneurial mindset</h3>
+            <p>When I have no tasks in hand, I brainstorm ideas that could become real businesses. To learn, I started a small brand called <strong>Kaashi</strong>. Have an idea? Let's connect, brainstorm and hustle together!</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THANK YOU ============ -->
+    <section class="section thanks" id="thanks" data-side="center">
+      <div class="thanks-stage"></div>
+      <div class="wrap thanks-content">
+        <h2 class="h2 center">Thank you for visiting!</h2>
+        <p class="lead center">Let's build something together. Find me here:</p>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/kaveri-pathak-51b750243/" target="_blank" rel="noopener" data-say="Connect with me on LinkedIn!">LinkedIn</a>
+          <a href="https://github.com/KaveriPathak2205" target="_blank" rel="noopener" data-say="All my code lives on GitHub.">GitHub</a>
+          <a href="https://kaveripathak2205.blogspot.com/" target="_blank" rel="noopener" data-say="Read my blog!">Blog</a>
+          <a href="https://www.youtube.com/channel/UC2YroP6-oHaCXwhujhmxQoQ" target="_blank" rel="noopener" data-say="Subscribe to TinyTechLab!">YouTube</a>
+          <a href="https://www.instagram.com/tinytechlab_/" target="_blank" rel="noopener" data-say="Follow TinyTechLab on Instagram!">Instagram</a>
+          <a href="mailto:kaveriupathak@gmail.com" data-say="Drop me an email, I'd love to hear from you.">Email</a>
+        </div>
+        <p class="foot">Made with 🩵 by Kaveri Pathak </p>
+      </div>
+    </section>
+  </main>
+
+  <div class="cv-modal" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvTitle" hidden>
+    <div class="cv-box">
+      <button type="button" class="cv-close" aria-label="Close">&times;</button>
+      <h2 id="cvTitle">Which CV would you like?</h2>
+      <p>Pick the one that matches the role you're hiring for.</p>
+      <div class="cv-grid">
+        <a href="docs/Kaveri-Pathak-CV-Agentic-AI.pdf" download><strong>Agentic AI</strong><span>Multi-agent pipelines, RAG, local LLMs</span></a>
+        <a href="docs/Kaveri-Pathak-CV-AI-Product-Management.pdf" download><strong>AI Product Management</strong><span>PRDs, prioritisation, product case studies</span></a>
+        <a href="docs/Kaveri-Pathak-CV-AI-Project-Management.pdf" download><strong>AI Project Management</strong><span>Delivery, tracking, automation</span></a>
+        <a href="docs/Kaveri-Pathak-CV-Data-Analyst.pdf" download><strong>Data Analyst</strong><span>ETL, SQL, KPIs, dashboards</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden><img alt="" /><button type="button" aria-label="Close">×</button></div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

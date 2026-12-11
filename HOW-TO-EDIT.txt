@@ -1,0 +1,27 @@
+How to edit your portfolio
+===========================
+
+All the words on the site are in index.html. Open it in any text editor
+(VS Code, Notepad, TextEdit) and change the text between the tags.
+
+Where things are in index.html:
+- Hero (name, tagline, skill chips): search for  class="hero"
+- Education:        search for  id="education"
+- Experience:       search for  id="experience"
+- Projects:         search for  id="projects"   (one <a class="card proj"> per project)
+- Patents:          search for  id="patents"
+- Extracurriculars: search for  id="beyond"
+- Thank-you page and social links: search for  id="thanks"
+- CV picker buttons: search for  id="cvModal"
+
+What the character says:
+- Each section's intro line is the data-say="..." text on its <section> tag.
+- What she says when you hover a card is the data-say="..." text on that card.
+- The greeting and ending lines ("I'm Kaveri...", "Thank you for visiting!", "JSK",
+  "Bye! See you soon.") are in main.js: search for  say(
+
+Colours: the top of styles.css (--bg, --card, --violet, --coral, --ink).
+Pictures: the assets folder. CVs: the docs folder.
+
+To preview: open index.html in a browser, or run a small local server in this
+folder (for example: python -m http.server) and open http://localhost:8000
